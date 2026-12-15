@@ -175,7 +175,7 @@
       if (pilihan.chips && harga.chips[pilihan.chips]) total += harga.chips[pilihan.chips];
       if (pilihan.daging && harga.daging[pilihan.daging]) total += harga.daging[pilihan.daging];
       if (pilihan.sayur && harga.sayur[pilihan.sayur]) total += harga.sayur[pilihan.sayur];
-      if (pilihan.saus && (harga.saus[pilihan.saus] || harga.saus['Tomato Sauce'] && pilihan.saus === 'Tomato Sauce')) total += harga.saus[pilihan.saus] || harga.saus['Tomato Sauce'];
+      if (pilihan.saus && harga.saus[pilihan.saus]) total += harga.saus[pilihan.saus];
       document.getElementById('totalHarga').innerText = 'Total: Rp ' + total.toLocaleString('id-ID');
     }
     function updateTandaPilihan() {
