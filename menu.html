@@ -188,7 +188,7 @@
         if (pilihan[kategori]) {
           const id = `btn-${kategori}-${pilihan[kategori].replace(/\s+/g, '')}`;
           const btn = document.getElementById(id);
-          if (btn) btn.classList.add('ring-4','ring-green-600','shadow-xl');
+          if (btn) { btn.classList.add('ring-4','ring-green-600','shadow-xl'); btn.setAttribute('aria-pressed', 'true'); }
         }
       }
     }
