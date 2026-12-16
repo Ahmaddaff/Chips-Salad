@@ -24,6 +24,12 @@
       }
     };
   </script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
 <body class="bg-green-50 font-sans text-gray-800">
   <a href="#menu-chips" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-white focus:text-green-800 focus:px-4 focus:py-2 focus:rounded">Lewati ke menu</a>
