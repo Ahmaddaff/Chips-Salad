@@ -195,6 +195,7 @@
       // Reset semua tombol
       document.querySelectorAll('.menu-btn').forEach(btn => {
         btn.classList.remove('ring-4','ring-green-600','shadow-xl');
+        btn.removeAttribute('aria-pressed');
       });
       // Tambahkan tanda pada tombol yang dipilih
       for (const kategori in pilihan) {
