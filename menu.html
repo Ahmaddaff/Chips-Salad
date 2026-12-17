@@ -176,7 +176,20 @@
       });
       if (!ul.children.length) ul.innerHTML = '<li class="text-slate-400">Belum ada pilihan.</li>';
     }
-// M_FILTER_JS
+    function filterKategori(kategori) {
+      document.querySelectorAll('[data-kategori]').forEach(section => {
+        section.classList.toggle('hidden', kategori !== 'all' && section.dataset.kategori !== kategori);
+      });
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const aktif = btn.dataset.filter === kategori;
+        btn.classList.toggle('bg-brand-600', aktif);
+        btn.classList.toggle('text-white', aktif);
+        btn.classList.toggle('bg-white', !aktif);
+        btn.classList.toggle('text-brand-800', !aktif);
+        btn.setAttribute('aria-selected', String(aktif));
+      });
+    }
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => filterKategori(btn.dataset.filter)));
 // M_POLISH
 // M_FINAL
     updateTotal();
