@@ -197,7 +197,8 @@
     const mobileTotal = document.getElementById('mobileTotal');
     const syncMobileTotal = () => { mobileTotal.innerText = document.getElementById('totalHarga').innerText; };
     document.getElementById('totalHarga').addEventListener('DOMSubtreeModified', syncMobileTotal);
-// M_FINAL
+    const originalPilih = window.pilihMenu;
+    window.pilihMenu = function(kategori, nama) { originalPilih(kategori, nama); syncMobileTotal(); };
     updateTotal();
     updateTandaPilihan();
     renderRingkasan();
