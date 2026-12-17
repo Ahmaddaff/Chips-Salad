@@ -2,10 +2,10 @@
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="theme-color" content="#15803d">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Chips Salad: camilan segar, renyah, dan lezat.">
-  <meta property="og:title" content="Chips Salad">
+  <meta name="theme-color" content="#15803d">
+  <meta name="description" content="Chips Salad: camilan sehat, segar, dan renyah. Pesan chips, daging, sayur, dan saus favoritmu.">
+  <meta property="og:title" content="Chips Salad - Fresh & Crunchy">
   <meta property="og:description" content="Camilan sehat, segar, dan renyah dengan sayur organik.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
@@ -19,7 +19,15 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+          colors: {
+            brand: {
+              50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',
+              400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d',
+              800:'#166534',900:'#14532d'
+            }
+          },
+          fontFamily: { sans: ['Plus Jakarta Sans','ui-sans-serif','system-ui','sans-serif'] },
+          boxShadow: { card: '0 18px 40px -20px rgba(20,83,45,.35)' }
         }
       }
     };
@@ -31,82 +39,27 @@
     }
   </style>
 </head>
-<body class="bg-green-50 font-sans text-gray-800">
-  <a href="#why" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-white focus:text-green-800 focus:px-4 focus:py-2 focus:rounded">Lewati ke konten</a>
-
-  <header class="bg-green-700 text-white text-center py-10 shadow-md">
-    <img src="Logo.jpg" alt="Logo Chips Salad" decoding="async" class="mx-auto mb-4 w-40 h-40 rounded-full shadow-lg object-cover border-4 border-white" />
-    <h1 class="text-5xl font-bold tracking-tight">Chips Salad</h1>
-    <p class="mt-2 italic text-lg">Fresh, Healthy, & Delicious!</p>
-    <div class="mt-4">
-      <a href="menu.html" aria-label="Lihat menu Chips Salad" class="inline-block bg-green-200 text-green-800 px-10 py-4 rounded-full shadow hover:bg-green-300 transition focus:outline-none focus-visible:ring-4 focus-visible:ring-green-400 font-semibold text-lg">Lihat Menu &rarr;</a>
-    </div>
-  </header>
-
-
-  <main>
-  <section id="why" aria-labelledby="why-title" class="py-16 bg-white">
-    <h2 id="why-title" class="text-3xl font-bold text-center text-green-800 mb-12">Kenapa Pilih Chips Salad?</h2>
-    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
-      <div class="bg-green-50 rounded-lg p-6 text-center shadow hover:scale-105 hover:shadow-lg transition">
-        <p class="text-5xl">🥗</p>
-        <h4 class="font-bold text-lg mt-4 text-green-700">Sayur Segar Organik</h4>
-        <p class="text-gray-600 mt-2 leading-relaxed">Kualitas bahan sayur segar, aman, tanpa pestisida.</p>
-      </div>
-      <div class="bg-green-50 rounded-lg p-6 text-center shadow hover:scale-105 hover:shadow-lg transition">
-        <p class="text-5xl">🍟</p>
-        <h4 class="font-bold text-lg mt-4 text-green-700">New Innovation</h4>
-        <p class="text-gray-600 mt-2 leading-relaxed">Inovasi camilan untuk teman santai dengan menggabungkan chips dan sayuran.</p>
-      </div>
-      <div class="bg-green-50 rounded-lg p-6 text-center shadow hover:scale-105 hover:shadow-lg transition">
-        <p class="text-5xl">💚</p>
-        <h4 class="font-bold text-lg mt-4 text-green-700">Hidup Lebih Sehat</h4>
-        <p class="text-gray-600 mt-2 leading-relaxed">Menu ringan tapi bergizi, jaga pola makan tanpa rasa bersalah.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" aria-labelledby="about-title" class="py-16 bg-green-50">
-    <h2 id="about-title" class="text-3xl font-bold text-center text-green-800 mb-10">Tentang Kami</h2>
-    <div class="max-w-6xl mx-auto px-6 flex justify-center">
-      <div class="bg-white p-8 rounded-lg shadow-md w-full">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
-          <div>
-            <h4 class="text-xl font-bold text-green-700 mb-2">Kami Peduli Kesehatan Anda</h4>
-            <p class="text-gray-600 text-base leading-relaxed">Chips Salad lahir dari kesadaran bahwa hidup sehat bisa tetap lezat. Semua produk dibuat dengan bahan pilihan, rendah minyak, tanpa MSG, tanpa bahan kimia.</p>
-          </div>
-          <div>
-            <h5 class="font-bold text-green-700 mb-2">Misi Kami</h5>
-            <p class="text-gray-600 text-base leading-relaxed">Menyediakan makanan sehat, segar, dan praktis untuk semua kalangan, dengan cita rasa yang tetap lezat dan menggugah selera.</p>
-          </div>
-          <div>
-            <h5 class="font-bold text-green-700 mb-2">Info Kontak</h5>
-            <ul class="text-gray-700 text-base space-y-1">
-              <li><span class="font-semibold">Alamat:</span> Jl. Segar Sehat No. 12, Salad Town</li>
-              <li><span class="font-semibold">WA:</span> 085643445640</li>
-              <li><span class="font-semibold">IG:</span> <a href="#" class="text-blue-600 underline hover:text-blue-800">@chipsalad</a></li>
-            </ul>
-          </div>
-          <div>
-            <h5 class="font-bold text-green-700 mb-2 text-left">Tim Pembuat</h5>
-            <div class="flex flex-row flex-wrap justify-start gap-3">
-              <span class="text-black font-semibold whitespace-nowrap">Ahmad Dafanda Abdullah</span>
-              <span class="text-black font-semibold whitespace-nowrap">Muhammad Naufal Indrawan</span>
-              <span class="text-black font-semibold whitespace-nowrap">Ammar BWZ</span>
-              <span class="text-black font-semibold whitespace-nowrap">Ibnu Hafiz Asqolani</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  </main>
-
-  <footer class="bg-green-700 text-white text-center py-4">
-    <p>&copy; 2026 Chips Salad | <span class="text-green-200">#SehatBersamaSalad</span></p>
-  </footer>
-
-
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+  <div class="bg-brand-900 px-4 py-2 text-center text-xs font-medium text-white sm:text-sm">
+    🌿 Bahan segar setiap hari &nbsp;·&nbsp; 🚚 Pengiriman cepat se-Indonesia &nbsp;·&nbsp; 💚 Tanpa MSG
+  </div>
+<!-- I_NAV -->
+<main>
+<!-- I_HERO -->
+<!-- I_CATS -->
+<!-- I_BEST_HEAD -->
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+<!-- I_BEST_1 -->
+<!-- I_BEST_2 -->
+<!-- I_BEST_3 -->
+</div>
+<!-- I_STEPS -->
+<!-- I_WHY -->
+<!-- I_TESTI -->
+<!-- I_ABOUT -->
+<!-- I_CTA -->
+</main>
+<!-- I_FOOTER -->
+<!-- I_SCRIPT -->
 </body>
 </html>
