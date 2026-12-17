@@ -163,7 +163,19 @@
       pesan += '\nTotal: ' + document.getElementById('totalHarga').innerText;
       alert(pesan);
     }
-// M_SUMMARY_JS
+    function renderRingkasan() {
+      const label = { chips:'Chips', daging:'Daging', sayur:'Sayur', saus:'Saus' };
+      const ul = document.getElementById('ringkasanItems');
+      ul.innerHTML = '';
+      Object.entries(pilihan).forEach(([kategori, nama]) => {
+        if (!nama) return;
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-3 rounded-xl bg-brand-50 px-3 py-2';
+        li.innerHTML = `<span><span class="block text-xs text-slate-500">${label[kategori]}</span><span class="font-bold">${nama}</span></span><span class="text-sm font-bold text-brand-700">${rupiah(harga[kategori][nama])}</span>`;
+        ul.appendChild(li);
+      });
+      if (!ul.children.length) ul.innerHTML = '<li class="text-slate-400">Belum ada pilihan.</li>';
+    }
 // M_FILTER_JS
 // M_POLISH
 // M_FINAL
