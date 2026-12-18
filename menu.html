@@ -74,7 +74,7 @@
     <button type="button" class="filter-btn rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 shadow-sm" data-filter="sayur" role="tab" aria-selected="false">🥬 Sayur</button>
     <button type="button" class="filter-btn rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 shadow-sm" data-filter="saus" role="tab" aria-selected="false">🍯 Saus</button>
   </div>
-  <p id="hasilFilter" role="status" aria-live="polite" class="mt-3 text-sm text-slate-500">15 produk ditampilkan</p>
+  <p id="hasilFilter" role="status" aria-live="polite" tabindex="-1" class="mt-3 rounded-lg px-2 py-1 text-sm text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-200">15 produk ditampilkan</p>
 <div class="grid gap-8 lg:grid-cols-[1fr_340px]">
   <div class="space-y-12">
     <section id="chips" data-kategori="chips">
@@ -221,7 +221,7 @@
       perbaruiHasilFilter();
     }
     function perbaruiHasilFilter() {
-      const tampil = document.querySelectorAll('.menu-btn:not(.hidden)').length;
+      const tampil = document.querySelectorAll('[data-kategori]:not(.hidden) .menu-btn:not(.hidden)').length;
       document.getElementById('hasilFilter').textContent = tampil + ' produk ditampilkan';
     }
     document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => filterKategori(btn.dataset.filter)));
@@ -229,7 +229,8 @@
     cariMenu.addEventListener('input', () => {
       const kata = cariMenu.value.trim().toLowerCase();
       document.querySelectorAll('.menu-btn').forEach(btn => {
-        btn.classList.toggle('hidden', kata !== '' && !btn.textContent.toLowerCase().includes(kata));
+        const grup = btn.closest('section')?.querySelector('h2')?.textContent || '';
+        btn.classList.toggle('hidden', kata !== '' && !(btn.textContent + ' ' + grup).toLowerCase().includes(kata));
       });
       perbaruiHasilFilter();
     });
