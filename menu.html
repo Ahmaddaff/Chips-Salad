@@ -187,7 +187,9 @@
       const label = { chips:'Chips', daging:'Daging', sayur:'Sayur', saus:'Saus' };
       items.forEach(([kategori,nama]) => { pesan += `${label[kategori]}: ${nama}\n`; });
       pesan += '\nTotal: ' + document.getElementById('totalHarga').innerText;
-      alert(pesan);
+      const nomor = '6285643445640';
+      const teks = encodeURIComponent(pesan + '\n\nSaya ingin memesan via Chips Salad.');
+      window.open(`https://wa.me/${nomor}?text=${teks}`, '_blank', 'noopener');
     }
     function renderRingkasan() {
       const label = { chips:'Chips', daging:'Daging', sayur:'Sayur', saus:'Saus' };
