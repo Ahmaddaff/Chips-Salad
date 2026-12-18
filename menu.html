@@ -116,7 +116,7 @@
   <aside class="lg:sticky lg:top-24 lg:self-start">
     <div class="rounded-3xl border border-brand-100 bg-white p-6 shadow-card">
       <h2 class="text-lg font-extrabold text-brand-900">Ringkasan pesanan</h2>
-      <p class="mt-1 text-sm text-slate-500">Pilihanmu tampil di sini.</p>
+      <p class="mt-1 text-sm text-slate-500"><span id="jumlahPilihan">Pilihanmu tampil di sini.</span></p>
       <ul id="ringkasanItems" class="mt-5 space-y-3 text-sm text-slate-700" aria-live="polite"></ul>
       <div class="mt-5 border-t border-slate-100 pt-4">
         <div class="flex items-center justify-between text-sm text-slate-500"><span>Total</span><span id="totalHarga" class="text-2xl font-extrabold text-brand-700" aria-live="polite">Rp 0</span></div>
@@ -200,6 +200,7 @@
         li.innerHTML = `<span><span class="block text-xs text-slate-500">${label[kategori]}</span><span class="font-bold">${nama}</span></span><span class="text-sm font-bold text-brand-700">${rupiah(harga[kategori][nama])}</span>`;
         ul.appendChild(li);
       });
+      document.getElementById('jumlahPilihan').textContent = Object.values(pilihan).filter(Boolean).length + ' dari 4 kategori dipilih';
       if (!ul.children.length) ul.innerHTML = '<li class="text-slate-400">Belum ada pilihan.</li>';
     }
     function filterKategori(kategori) {
