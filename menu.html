@@ -203,7 +203,7 @@
         ul.appendChild(li);
       });
       document.getElementById('jumlahPilihan').textContent = Object.values(pilihan).filter(Boolean).length + ' dari 4 kategori dipilih';
-      if (!ul.children.length) ul.innerHTML = '<li class="text-slate-400">Belum ada pilihan.</li>';
+      if (!ul.children.length) ul.innerHTML = '<li class="rounded-xl bg-slate-50 px-3 py-4 text-center text-sm text-slate-500">🛒 Belum ada pilihan.<br><a href="#chips" class="font-bold text-brand-700 underline">Mulai pilih menu</a></li>';
     }
     function filterKategori(kategori) {
       document.querySelectorAll('[data-kategori]').forEach(section => {
