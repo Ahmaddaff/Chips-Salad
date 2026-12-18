@@ -226,6 +226,7 @@
       <a href="menu.html" class="mt-7 inline-block rounded-full bg-white px-10 py-4 text-sm font-extrabold text-brand-800 transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-300">Pesan Sekarang &rarr;</a>
     </div>
   </section>
+  <button type="button" id="keAtas" aria-label="Kembali ke atas" class="fixed bottom-5 right-5 z-40 hidden rounded-full bg-brand-700 p-3 text-xl text-white shadow-lg transition hover:bg-brand-800">↑</button>
 </main>
   <footer class="bg-brand-900 py-12 text-brand-100">
     <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
@@ -236,6 +237,9 @@
     <p class="mt-10 border-t border-brand-800 pt-6 text-center text-xs">&copy; 2026 Chips Salad · #SehatBersamaSalad</p>
   </footer>
   <script>
+    const keAtas = document.getElementById('keAtas');
+    addEventListener('scroll', () => keAtas.classList.toggle('hidden', scrollY < 400));
+    keAtas.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
     document.querySelectorAll('a[href^="#"]').forEach(link => {
       link.addEventListener('click', () => { document.querySelector(link.getAttribute('href'))?.classList.add('ring-2','ring-brand-200'); });
     });
