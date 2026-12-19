@@ -149,6 +149,8 @@
     const rupiah = n => 'Rp ' + n.toLocaleString('id-ID');
     function pilihMenu(kategori, nama) {
       pilihan[kategori] = nama;
+      jumlah[kategori] = 1;
+      simpanPesanan();
       updateTotal();
       updateTandaPilihan();
       renderRingkasan();
