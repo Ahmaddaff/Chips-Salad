@@ -209,6 +209,15 @@
       document.getElementById('jumlahPilihan').textContent = Object.values(pilihan).filter(Boolean).length + ' dari 4 kategori dipilih';
       if (!ul.children.length) ul.innerHTML = '<li class="rounded-xl bg-slate-50 px-3 py-4 text-center text-sm text-slate-500">🛒 Belum ada pilihan.<br><a href="#chips" class="font-bold text-brand-700 underline">Mulai pilih menu</a></li>';
     }
+    document.getElementById('ringkasanItems').addEventListener('click', event => {
+      const tombol = event.target.closest('[data-qty]');
+      if (!tombol) return;
+      const kategori = tombol.dataset.kategori;
+      jumlah[kategori] = Math.max(1, Math.min(20, jumlah[kategori] + (tombol.dataset.qty === 'tambah' ? 1 : -1)));
+      updateTotal();
+      renderRingkasan();
+      simpanPesanan();
+    });
     function filterKategori(kategori) {
       document.querySelectorAll('[data-kategori]').forEach(section => {
         section.classList.toggle('hidden', kategori !== 'all' && section.dataset.kategori !== kategori);
