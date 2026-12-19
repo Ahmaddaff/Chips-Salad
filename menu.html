@@ -273,6 +273,7 @@
     document.getElementById('totalHarga').addEventListener('DOMSubtreeModified', syncMobileTotal);
     const originalPilih = window.pilihMenu;
     window.pilihMenu = function(kategori, nama) { originalPilih(kategori, nama); syncMobileTotal(); };
+    muatPesanan();
     updateTotal();
     updateTandaPilihan();
     renderRingkasan();
