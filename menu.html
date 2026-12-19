@@ -178,6 +178,9 @@
         if (nama && harga[kategori] && harga[kategori][nama]) total += harga[kategori][nama] * jumlah[kategori];
       }
       document.getElementById('totalHarga').innerText = rupiah(total);
+      const sisa = Math.max(0, 50000 - total);
+      document.getElementById('ongkirBar').style.width = Math.min(100, total / 500) + '%';
+      document.getElementById('ongkirNote').textContent = sisa ? 'Tambah ' + rupiah(sisa) + ' untuk gratis ongkir' : 'Yeay, kamu dapat gratis ongkir!';
     }
     function updateTandaPilihan() {
       document.querySelectorAll('.menu-btn').forEach(btn => {
