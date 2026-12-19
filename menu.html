@@ -282,6 +282,11 @@
       });
       perbaruiHasilFilter();
     });
+    document.getElementById('hapusCari').addEventListener('click', () => {
+      cariMenu.value = '';
+      cariMenu.dispatchEvent(new Event('input'));
+      cariMenu.focus();
+    });
     const keAtasMenu = document.getElementById('keAtasMenu');
     addEventListener('scroll', () => keAtasMenu.classList.toggle('hidden', scrollY < 400));
     keAtasMenu.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
