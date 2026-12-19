@@ -159,7 +159,7 @@
       let total = 0;
       for (const kategori in pilihan) {
         const nama = pilihan[kategori];
-        if (nama && harga[kategori] && harga[kategori][nama]) total += harga[kategori][nama];
+        if (nama && harga[kategori] && harga[kategori][nama]) total += harga[kategori][nama] * jumlah[kategori];
       }
       document.getElementById('totalHarga').innerText = rupiah(total);
     }
