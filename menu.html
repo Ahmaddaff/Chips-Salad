@@ -182,6 +182,7 @@
       const sisa = Math.max(0, 50000 - total);
       document.getElementById('ongkirBar').style.width = Math.min(100, total / 500) + '%';
       document.getElementById('ongkirNote').textContent = sisa ? 'Tambah ' + rupiah(sisa) + ' untuk gratis ongkir' : 'Yeay, kamu dapat gratis ongkir!';
+      document.getElementById('keranjangMenu').textContent = Object.entries(pilihan).filter(([,n]) => n).reduce((s,[k]) => s + jumlah[k], 0);
     }
     function updateTandaPilihan() {
       document.querySelectorAll('.menu-btn').forEach(btn => {
