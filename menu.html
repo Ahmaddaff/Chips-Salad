@@ -209,6 +209,20 @@
       updateTandaPilihan();
       renderRingkasan();
     }
+    function teksPesanan() {
+      const items = Object.entries(pilihan).filter(([,nama]) => nama);
+      if (!items.length) return '';
+      const label = { chips:'Chips', daging:'Daging', sayur:'Sayur', saus:'Saus' };
+      let pesan = 'Pesanan Anda:\n';
+      items.forEach(([kategori,nama]) => { pesan += `${label[kategori]}: ${nama} x${jumlah[kategori]} (${rupiah(harga[kategori][nama] * jumlah[kategori])})\n`; });
+      return pesan + '\nTotal: ' + document.getElementById('totalHarga').innerText;
+    }
+    async function salinPesanan() {
+      const teks = teksPesanan();
+      if (!teks) { alert('Belum ada pilihan yang dipilih!'); return; }
+      try { await navigator.clipboard.writeText(teks); alert('Teks pesanan disalin.'); }
+      catch (e) { alert('Gagal menyalin. Gunakan tombol Konfirmasi Pesanan.'); }
+    }
     function konfirmasiPesanan() {
       const items = Object.entries(pilihan).filter(([,nama]) => nama);
       if (!items.length) { alert('Belum ada pilihan yang dipilih!'); return; }
