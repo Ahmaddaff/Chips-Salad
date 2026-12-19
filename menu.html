@@ -147,6 +147,20 @@
     const pilihan = { chips: null, daging: null, sayur: null, saus: null };
     const jumlah = { chips: 1, daging: 1, sayur: 1, saus: 1 };
     const rupiah = n => 'Rp ' + n.toLocaleString('id-ID');
+    const KUNCI = 'chips-salad-order';
+    function simpanPesanan() {
+      try { localStorage.setItem(KUNCI, JSON.stringify({ pilihan, jumlah })); } catch (e) {}
+    }
+    function muatPesanan() {
+      try {
+        const data = JSON.parse(localStorage.getItem(KUNCI) || 'null');
+        if (!data) return;
+        for (const k in pilihan) {
+          if (data.pilihan && data.pilihan[k] && harga[k] && harga[k][data.pilihan[k]]) pilihan[k] = data.pilihan[k];
+          if (data.jumlah && Number.isInteger(data.jumlah[k]) && data.jumlah[k] > 0) jumlah[k] = Math.min(20, data.jumlah[k]);
+        }
+      } catch (e) {}
+    }
     function pilihMenu(kategori, nama) {
       pilihan[kategori] = nama;
       jumlah[kategori] = 1;
