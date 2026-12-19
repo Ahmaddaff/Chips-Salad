@@ -243,6 +243,13 @@
     <p class="mt-10 border-t border-brand-800 pt-6 text-center text-xs">&copy; 2026 Chips Salad · #SehatBersamaSalad</p>
   </footer>
   <script>
+    try {
+      const simpan = JSON.parse(localStorage.getItem('chips-salad-order') || 'null');
+      if (simpan && simpan.pilihan && simpan.jumlah) {
+        const itemCount = Object.keys(simpan.pilihan).filter(k => simpan.pilihan[k]).reduce((s,k) => s + (Number(simpan.jumlah[k]) || 0), 0);
+        document.getElementById('keranjangIndex').textContent = itemCount;
+      }
+    } catch (e) {}
     const keAtas = document.getElementById('keAtas');
     addEventListener('scroll', () => keAtas.classList.toggle('hidden', scrollY < 400));
     keAtas.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
