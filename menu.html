@@ -224,15 +224,11 @@
       catch (e) { alert('Gagal menyalin. Gunakan tombol Konfirmasi Pesanan.'); }
     }
     function konfirmasiPesanan() {
-      const items = Object.entries(pilihan).filter(([,nama]) => nama);
-      if (!items.length) { alert('Belum ada pilihan yang dipilih!'); return; }
-      let pesan = 'Pesanan Anda:\n';
-      const label = { chips:'Chips', daging:'Daging', sayur:'Sayur', saus:'Saus' };
-      items.forEach(([kategori,nama]) => { pesan += `${label[kategori]}: ${nama} x${jumlah[kategori]} (${rupiah(harga[kategori][nama] * jumlah[kategori])})\n`; });
-      pesan += '\nTotal: ' + document.getElementById('totalHarga').innerText;
+      const teks = teksPesanan();
+      if (!teks) { alert('Belum ada pilihan yang dipilih!'); return; }
       const nomor = '6285643445640';
-      const teks = encodeURIComponent(pesan + '\n\nSaya ingin memesan via Chips Salad.');
-      window.open(`https://wa.me/${nomor}?text=${teks}`, '_blank', 'noopener');
+      const pesan = encodeURIComponent(teks + '\n\nSaya ingin memesan via Chips Salad.');
+      window.open(`https://wa.me/${nomor}?text=${pesan}`, '_blank', 'noopener');
     }
     function renderRingkasan() {
       const label = { chips:'Chips', daging:'Daging', sayur:'Sayur', saus:'Saus' };
