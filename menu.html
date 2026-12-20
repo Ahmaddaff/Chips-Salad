@@ -177,6 +177,8 @@
         }
       } catch (e) {}
     }
+    const hargaProduk = btn => Number((btn.querySelector('p')?.textContent || '').replace(/[^\d]/g, '')) || 0;
+    document.querySelectorAll('.menu-btn').forEach((btn, i) => { btn.dataset.urutan = i; });
     function pilihMenu(kategori, nama) {
       pilihan[kategori] = nama;
       jumlah[kategori] = 1;
