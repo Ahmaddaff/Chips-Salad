@@ -263,13 +263,13 @@
     }
     async function salinPesanan() {
       const teks = teksPesanan();
-      if (!teks) { alert('Belum ada pilihan yang dipilih!'); return; }
+      if (!teks) { notifikasi('Belum ada pilihan yang dipilih!'); return; }
       try { await navigator.clipboard.writeText(teks); notifikasi('Teks pesanan disalin.'); }
       catch (e) { notifikasi('Gagal menyalin. Gunakan tombol Konfirmasi Pesanan.'); }
     }
     function konfirmasiPesanan() {
       const teks = teksPesanan();
-      if (!teks) { alert('Belum ada pilihan yang dipilih!'); return; }
+      if (!teks) { notifikasi('Belum ada pilihan yang dipilih!'); return; }
       const nomor = '6285643445640';
       const pesan = encodeURIComponent(teks + '\n\nSaya ingin memesan via Chips Salad.');
       window.open(`https://wa.me/${nomor}?text=${pesan}`, '_blank', 'noopener');
