@@ -70,6 +70,15 @@
     <input id="cariMenu" type="search" placeholder="Cari produk favoritmu…" autocomplete="off" class="w-full rounded-full border border-brand-200 bg-white px-5 py-2.5 pl-5 text-sm shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100" />
     <button type="button" id="hapusCari" aria-label="Hapus pencarian" class="rounded-full border border-brand-200 bg-white px-4 py-2.5 text-sm font-bold text-brand-800 transition hover:border-brand-400">Hapus</button>
   </div>
+  <div class="mt-3 flex items-center gap-2">
+    <label for="urutMenu" class="text-xs font-bold text-slate-500">Urutkan</label>
+    <select id="urutMenu" class="rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100">
+      <option value="default">Urutan toko</option>
+      <option value="murah">Harga termurah</option>
+      <option value="mahal">Harga termahal</option>
+      <option value="nama">Nama A–Z</option>
+    </select>
+  </div>
   <div class="sticky top-[4.75rem] z-30 mt-8 flex flex-wrap gap-2 rounded-2xl bg-slate-50/95 py-2 backdrop-blur" role="tablist" aria-label="Filter kategori menu">
     <button type="button" id="tab-all" aria-controls="chips daging sayur saus" class="filter-btn rounded-full bg-brand-600 px-5 py-2.5 text-sm font-bold text-white" data-filter="all" role="tab" aria-selected="true">Semua</button>
     <button type="button" id="tab-chips" aria-controls="chips" class="filter-btn rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-800 shadow-sm" data-filter="chips" role="tab" aria-selected="false">🍟 Chips</button>
