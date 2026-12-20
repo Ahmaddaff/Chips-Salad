@@ -314,6 +314,21 @@
       renderRingkasan();
       simpanPesanan();
     });
+    function renderRiwayat() {
+      const box = document.getElementById('riwayatPesanan');
+      const daftar = muatRiwayat();
+      box.innerHTML = '';
+      if (!daftar.length) { box.innerHTML = '<p class="text-xs text-slate-400">Belum ada pesanan tersimpan.</p>'; return; }
+      daftar.forEach((item, i) => {
+        const ringkas = Object.entries(item.pilihan || {}).filter(([,n]) => n).map(([k,n]) => n + ' x' + ((item.jumlah || {})[k] || 1)).join(', ');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.riwayat = i;
+        btn.className = 'flex w-full items-center justify-between gap-2 rounded-lg bg-brand-50 px-3 py-2 text-left text-xs font-semibold text-brand-800 transition hover:bg-brand-100';
+        btn.innerHTML = '<span>' + ringkas + '</span><span>' + item.total + '</span>';
+        box.appendChild(btn);
+      });
+    }
     function filterKategori(kategori) {
       document.querySelectorAll('[data-kategori]').forEach(section => {
         section.classList.toggle('hidden', kategori !== 'all' && section.dataset.kategori !== kategori);
