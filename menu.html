@@ -401,6 +401,14 @@
     const originalPilih = window.pilihMenu;
     window.pilihMenu = function(kategori, nama) { originalPilih(kategori, nama); syncMobileTotal(); };
     muatPesanan();
+    const dariBeranda = new URLSearchParams(location.search).get('pilih');
+    if (dariBeranda) {
+      cari: for (const k in harga) {
+        for (const nama in harga[k]) {
+          if (nama.toLowerCase() === dariBeranda.toLowerCase()) { pilihMenu(k, nama); break cari; }
+        }
+      }
+    }
     updateTotal();
     updateTandaPilihan();
     renderRingkasan();
