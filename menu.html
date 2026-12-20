@@ -384,6 +384,12 @@
       });
       perbaruiHasilFilter();
     });
+    cariMenu.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && cariMenu.value) {
+        cariMenu.value = '';
+        cariMenu.dispatchEvent(new Event('input'));
+      }
+    });
     document.getElementById('hapusCari').addEventListener('click', () => {
       cariMenu.value = '';
       cariMenu.dispatchEvent(new Event('input'));
