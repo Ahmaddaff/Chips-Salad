@@ -248,6 +248,8 @@
       const label = { chips:'Chips', daging:'Daging', sayur:'Sayur', saus:'Saus' };
       let pesan = 'Pesanan Anda:\n';
       items.forEach(([kategori,nama]) => { pesan += `${label[kategori]}: ${nama} x${jumlah[kategori]} (${rupiah(harga[kategori][nama] * jumlah[kategori])})\n`; });
+      const catatan = document.getElementById('catatanPesanan').value.trim();
+      if (catatan) pesan += '\nCatatan: ' + catatan;
       return pesan + '\nTotal: ' + document.getElementById('totalHarga').innerText;
     }
     async function salinPesanan() {
