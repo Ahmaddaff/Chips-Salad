@@ -173,6 +173,18 @@
     const jumlah = { chips: 1, daging: 1, sayur: 1, saus: 1 };
     const rupiah = n => 'Rp ' + n.toLocaleString('id-ID');
     const KUNCI = 'chips-salad-order';
+    const KUNCI_RIWAYAT = 'chips-salad-riwayat';
+    function muatRiwayat() {
+      try { return JSON.parse(localStorage.getItem(KUNCI_RIWAYAT) || '[]'); } catch (e) { return []; }
+    }
+    function simpanRiwayat() {
+      if (!teksPesanan()) return;
+      try {
+        const daftar = muatRiwayat();
+        daftar.unshift({ pilihan: { ...pilihan }, jumlah: { ...jumlah }, total: document.getElementById('totalHarga').innerText, waktu: new Date().toLocaleString('id-ID') });
+        localStorage.setItem(KUNCI_RIWAYAT, JSON.stringify(daftar.slice(0, 5)));
+      } catch (e) {}
+    }
     function simpanPesanan() {
       try {
         const catatan = document.getElementById('catatanPesanan');
