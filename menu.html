@@ -343,6 +343,10 @@
       notifikasi('Pesanan sebelumnya dipulihkan.');
       scrollTo({ top: 0, behavior: 'smooth' });
     }
+    document.getElementById('riwayatPesanan').addEventListener('click', event => {
+      const tombol = event.target.closest('[data-riwayat]');
+      if (tombol) pesanUlang(Number(tombol.dataset.riwayat));
+    });
     function filterKategori(kategori) {
       document.querySelectorAll('[data-kategori]').forEach(section => {
         section.classList.toggle('hidden', kategori !== 'all' && section.dataset.kategori !== kategori);
