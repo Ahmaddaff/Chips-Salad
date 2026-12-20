@@ -295,6 +295,10 @@
       const tampil = document.querySelectorAll('[data-kategori]:not(.hidden) .menu-btn:not(.hidden)').length;
       document.getElementById('hasilFilter').textContent = tampil + ' produk ditampilkan';
     }
+    document.getElementById('urutMenu').addEventListener('change', event => {
+      urutkanProduk(event.target.value);
+      perbaruiHasilFilter();
+    });
     document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => filterKategori(btn.dataset.filter)));
     const cariMenu = document.getElementById('cariMenu');
     cariMenu.addEventListener('input', () => {
