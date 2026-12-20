@@ -169,7 +169,10 @@
     const rupiah = n => 'Rp ' + n.toLocaleString('id-ID');
     const KUNCI = 'chips-salad-order';
     function simpanPesanan() {
-      try { localStorage.setItem(KUNCI, JSON.stringify({ pilihan, jumlah })); } catch (e) {}
+      try {
+        const catatan = document.getElementById('catatanPesanan');
+        localStorage.setItem(KUNCI, JSON.stringify({ pilihan, jumlah, catatan: catatan ? catatan.value : '' }));
+      } catch (e) {}
     }
     function muatPesanan() {
       try {
@@ -179,6 +182,8 @@
           if (data.pilihan && data.pilihan[k] && harga[k] && harga[k][data.pilihan[k]]) pilihan[k] = data.pilihan[k];
           if (data.jumlah && Number.isInteger(data.jumlah[k]) && data.jumlah[k] > 0) jumlah[k] = Math.min(20, data.jumlah[k]);
         }
+        const catatan = document.getElementById('catatanPesanan');
+        if (catatan && typeof data.catatan === 'string') catatan.value = data.catatan.slice(0, 160);
       } catch (e) {}
     }
     const hargaProduk = btn => Number((btn.querySelector('p')?.textContent || '').replace(/[^\d]/g, '')) || 0;
