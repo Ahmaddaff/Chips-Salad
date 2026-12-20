@@ -179,6 +179,18 @@
     }
     const hargaProduk = btn => Number((btn.querySelector('p')?.textContent || '').replace(/[^\d]/g, '')) || 0;
     document.querySelectorAll('.menu-btn').forEach((btn, i) => { btn.dataset.urutan = i; });
+    function urutkanProduk(mode) {
+      document.querySelectorAll('section[data-kategori] .grid').forEach(grid => {
+        const kartu = Array.from(grid.querySelectorAll('.menu-btn'));
+        kartu.sort((a, b) => {
+          if (mode === 'murah') return hargaProduk(a) - hargaProduk(b);
+          if (mode === 'mahal') return hargaProduk(b) - hargaProduk(a);
+          if (mode === 'nama') return (a.querySelector('h3')?.textContent || '').localeCompare(b.querySelector('h3')?.textContent || '', 'id');
+          return Number(a.dataset.urutan) - Number(b.dataset.urutan);
+        });
+        kartu.forEach(el => grid.appendChild(el));
+      });
+    }
     function pilihMenu(kategori, nama) {
       pilihan[kategori] = nama;
       jumlah[kategori] = 1;
