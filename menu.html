@@ -201,6 +201,13 @@
         kartu.forEach(el => grid.appendChild(el));
       });
     }
+    function notifikasi(pesan) {
+      const el = document.getElementById('notifikasi');
+      el.textContent = pesan;
+      el.classList.remove('hidden');
+      clearTimeout(notifikasi._timer);
+      notifikasi._timer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
     function pilihMenu(kategori, nama) {
       pilihan[kategori] = nama;
       jumlah[kategori] = 1;
