@@ -232,6 +232,10 @@
       updateTandaPilihan();
       renderRingkasan();
     }
+    function gambarGagal(el) {
+      el.style.opacity = '0.2';
+      el.alt = 'Gambar belum tersedia';
+    }
     function updateTotal() {
       let total = 0;
       for (const kategori in pilihan) {
