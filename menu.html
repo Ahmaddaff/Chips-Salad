@@ -264,8 +264,8 @@
     async function salinPesanan() {
       const teks = teksPesanan();
       if (!teks) { alert('Belum ada pilihan yang dipilih!'); return; }
-      try { await navigator.clipboard.writeText(teks); alert('Teks pesanan disalin.'); }
-      catch (e) { alert('Gagal menyalin. Gunakan tombol Konfirmasi Pesanan.'); }
+      try { await navigator.clipboard.writeText(teks); notifikasi('Teks pesanan disalin.'); }
+      catch (e) { notifikasi('Gagal menyalin. Gunakan tombol Konfirmasi Pesanan.'); }
     }
     function konfirmasiPesanan() {
       const teks = teksPesanan();
