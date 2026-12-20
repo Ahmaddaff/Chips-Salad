@@ -329,6 +329,20 @@
         box.appendChild(btn);
       });
     }
+    function pesanUlang(indeks) {
+      const data = muatRiwayat()[indeks];
+      if (!data) return;
+      for (const k in pilihan) {
+        pilihan[k] = data.pilihan && data.pilihan[k] && harga[k] && harga[k][data.pilihan[k]] ? data.pilihan[k] : null;
+        jumlah[k] = data.jumlah && Number.isInteger(data.jumlah[k]) && data.jumlah[k] > 0 ? Math.min(20, data.jumlah[k]) : 1;
+      }
+      simpanPesanan();
+      updateTotal();
+      updateTandaPilihan();
+      renderRingkasan();
+      notifikasi('Pesanan sebelumnya dipulihkan.');
+      scrollTo({ top: 0, behavior: 'smooth' });
+    }
     function filterKategori(kategori) {
       document.querySelectorAll('[data-kategori]').forEach(section => {
         section.classList.toggle('hidden', kategori !== 'all' && section.dataset.kategori !== kategori);
