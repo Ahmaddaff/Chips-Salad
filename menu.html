@@ -503,6 +503,7 @@
     function konfirmasiPesanan() {
       const teks = teksPesanan();
       if (!teks) { notifikasi('Belum ada pilihan yang dipilih!'); return; }
+      if (!validasiTelepon()) { document.getElementById('teleponPemesan').focus(); return; }
       const nomor = '6285643445640';
       simpanRiwayat();
       const pesan = encodeURIComponent(teks + '\n\nSaya ingin memesan via Chips Salad.');
