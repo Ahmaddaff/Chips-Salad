@@ -412,6 +412,13 @@
       }
       notifikasi('Kombinasi acak siap! Total ' + document.getElementById('totalHarga').innerText);
     }
+    function pilihPaket(id) {
+      const paket = PAKET[id];
+      if (!paket) return;
+      for (const kategori in paket.isi) pilihMenu(kategori, paket.isi[kategori]);
+      tandaiPaketAktif();
+      notifikasi(paket.label + ' dipilih · ' + document.getElementById('totalHarga').innerText);
+    }
     function resetPilihan() {
       for (const kategori in pilihan) { pilihan[kategori] = null; jumlah[kategori] = 1; }
       document.getElementById('catatanPesanan').value = '';
