@@ -725,6 +725,10 @@
       notifikasi('Filter dikosongkan.');
     }
     document.getElementById('resetFilter').addEventListener('click', resetFilter);
+    const panduanPintasan = document.getElementById('panduanPintasan');
+    const ringkasanPanduan = panduanPintasan.querySelector('summary');
+    ringkasanPanduan.setAttribute('aria-expanded', String(panduanPintasan.open));
+    panduanPintasan.addEventListener('toggle', () => ringkasanPanduan.setAttribute('aria-expanded', String(panduanPintasan.open)));
     const keAtasMenu = document.getElementById('keAtasMenu');
     addEventListener('scroll', () => keAtasMenu.classList.toggle('hidden', scrollY < 400));
     keAtasMenu.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
