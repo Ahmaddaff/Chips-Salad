@@ -684,6 +684,12 @@
     addEventListener('keydown', event => {
       if (event.key.toLowerCase() === 'r' && !event.ctrlKey && !event.metaKey && /BODY|MAIN/.test(document.activeElement.tagName)) resetPilihan();
       if (event.key.toLowerCase() === 'c' && !event.ctrlKey && !event.metaKey && /BODY|MAIN/.test(document.activeElement.tagName)) document.getElementById('filterFavorit').click();
+      if (event.key === '?' && !event.ctrlKey && !event.metaKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+        const panduan = document.getElementById('panduanPintasan');
+        panduan.open = true;
+        panduan.querySelector('summary').focus();
+        panduan.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
       if (event.key !== '/' || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
       event.preventDefault();
       cariMenu.focus();
