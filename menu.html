@@ -43,6 +43,14 @@
     .paket-btn:hover { border-color: #86efac; transform: translateY(-2px); }
     .paket-btn.aktif { border-color: #15803d; box-shadow: 0 0 0 3px rgba(21,128,61,.15); background: #dcfce7; }
     .paket-btn:focus-visible { outline: 3px solid #86efac; }
+    @media print {
+      header, footer, #notifikasi, .fav-btn, #keAtasMenu, #mobileBar, .bg-brand-900, input, textarea, select, fieldset, aside button, #hapusCari, #cariMenu, #urutMenu, .filter-btn, .harga-btn, #filterFavorit, #resetFilter, #acakKombinasiBtn, #terakhirDilihat { display: none !important; }
+      body { background: #fff !important; }
+      main > .grid { display: block !important; }
+      main > .grid > div:first-child { display: none !important; }
+      aside { position: static !important; }
+      aside > div { box-shadow: none !important; border: none !important; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
