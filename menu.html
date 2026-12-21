@@ -39,6 +39,10 @@
     .fav-btn:hover { transform: scale(1.1); color: #e11d48; }
     .fav-btn.aktif { color: #e11d48; }
     .fav-btn:focus-visible { outline: 3px solid #86efac; }
+    .paket-btn { border: 2px solid #dcfce7; border-radius: 1rem; background: #f0fdf4; padding: .85rem; text-align: left; transition: border-color .15s, box-shadow .15s, transform .15s; }
+    .paket-btn:hover { border-color: #86efac; transform: translateY(-2px); }
+    .paket-btn.aktif { border-color: #15803d; box-shadow: 0 0 0 3px rgba(21,128,61,.15); background: #dcfce7; }
+    .paket-btn:focus-visible { outline: 3px solid #86efac; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
