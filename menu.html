@@ -512,6 +512,8 @@
       if (!ul.children.length) ul.innerHTML = '<li class="rounded-xl bg-slate-50 px-3 py-4 text-center text-sm text-slate-500">🛒 Belum ada pilihan.<br><a href="#chips" class="font-bold text-brand-700 underline">Mulai pilih menu</a></li>';
     }
     document.getElementById('ringkasanItems').addEventListener('click', event => {
+      const hapus = event.target.closest('[data-hapus]');
+      if (hapus) { hapusKategori(hapus.dataset.hapus); return; }
       const tombol = event.target.closest('[data-qty]');
       if (!tombol) return;
       const kategori = tombol.dataset.kategori;
