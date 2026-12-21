@@ -509,6 +509,10 @@
       if (!valid) notifikasi('No. WhatsApp harus 9–15 digit angka.');
       return valid;
     }
+    function cetakRingkasan() {
+      if (!teksPesanan()) { notifikasi('Belum ada pilihan untuk dicetak!'); return; }
+      window.print();
+    }
     function konfirmasiPesanan() {
       const teks = teksPesanan();
       if (!teks) { notifikasi('Belum ada pilihan yang dipilih!'); return; }
