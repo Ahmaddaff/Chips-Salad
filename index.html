@@ -304,6 +304,7 @@
       perbaruiFavoritBeranda();
     }));
     perbaruiBannerLanjut();
+    perbaruiFavoritBeranda();
     document.querySelectorAll('img').forEach(img => img.addEventListener('error', () => { img.style.opacity = '0.2'; }));
     const keAtas = document.getElementById('keAtas');
     addEventListener('scroll', () => keAtas.classList.toggle('hidden', scrollY < 400));
