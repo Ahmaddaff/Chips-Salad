@@ -259,6 +259,20 @@
   </footer>
   <div id="notifikasi" role="status" aria-live="polite" class="pointer-events-none fixed bottom-24 left-1/2 z-50 hidden -translate-x-1/2 rounded-full bg-brand-900 px-5 py-3 text-sm font-bold text-white shadow-xl"></div>
   <script>
+    function perbaruiFavoritBeranda() {
+      let daftar = [];
+      try { daftar = JSON.parse(localStorage.getItem('chips-salad-favorit') || '[]'); } catch (e) {}
+      document.querySelectorAll('.fav-landing').forEach(btn => {
+        const aktif = daftar.includes(btn.dataset.favLanding);
+        const nama = btn.dataset.favLanding.split('|')[1];
+        btn.classList.toggle('aktif', aktif);
+        btn.textContent = aktif ? '♥' : '♡';
+        btn.setAttribute('aria-pressed', String(aktif));
+        btn.setAttribute('aria-label', (aktif ? 'Hapus ' : 'Tandai ') + nama + (aktif ? ' dari favorit' : ' sebagai favorit'));
+      });
+      const lencana = document.getElementById('favoritIndex');
+      if (lencana) lencana.textContent = Array.isArray(daftar) ? daftar.length : 0;
+    }
     function perbaruiBannerLanjut() {
       const banner = document.getElementById('lanjutPesanan');
       const ringkas = document.getElementById('ringkasLanjut');
