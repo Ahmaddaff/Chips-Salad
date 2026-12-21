@@ -489,6 +489,17 @@
       try { await navigator.clipboard.writeText(teks); notifikasi('Teks pesanan disalin untuk dibagikan.'); }
       catch (e) { notifikasi('Bagikan lewat tombol Konfirmasi Pesanan.'); }
     }
+    function validasiTelepon() {
+      const input = document.getElementById('teleponPemesan');
+      const angka = input.value.replace(/\D/g, '');
+      if (!angka) return true;
+      const valid = angka.length >= 9 && angka.length <= 15;
+      input.setAttribute('aria-invalid', String(!valid));
+      input.classList.toggle('ring-4', !valid);
+      input.classList.toggle('ring-rose-200', !valid);
+      if (!valid) notifikasi('No. WhatsApp harus 9–15 digit angka.');
+      return valid;
+    }
     function konfirmasiPesanan() {
       const teks = teksPesanan();
       if (!teks) { notifikasi('Belum ada pilihan yang dipilih!'); return; }
