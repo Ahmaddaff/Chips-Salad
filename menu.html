@@ -446,6 +446,16 @@
       renderRingkasan();
       tandaiPaketAktif();
     }
+    function hapusKategori(kategori) {
+      if (!(kategori in pilihan)) return;
+      pilihan[kategori] = null;
+      jumlah[kategori] = 1;
+      simpanPesanan();
+      updateTotal();
+      updateTandaPilihan();
+      renderRingkasan();
+      tandaiPaketAktif();
+    }
     function teksPesanan() {
       const items = Object.entries(pilihan).filter(([,nama]) => nama);
       if (!items.length) return '';
