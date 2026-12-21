@@ -203,6 +203,11 @@
       sayur: { 'Mix Lettuce': 6000, 'Spinach': 5000, 'Baby Kale': 7000 },
       saus: { 'Sauce Mentai': 2000, 'Hot Sauce': 2000, 'Tomato Sauce': 2000 }
     };
+    const PAKET = {
+      hemat:   { label: 'Paket Hemat',   isi: { chips:'Taro', daging:'Chicken Crispy', sayur:'Spinach', saus:'Hot Sauce' } },
+      segar:   { label: 'Paket Segar',   isi: { chips:'Lays', daging:'Smoked Tuna', sayur:'Mix Lettuce', saus:'Tomato Sauce' } },
+      protein: { label: 'Paket Protein', isi: { chips:'Chitato', daging:'Beef Slice', sayur:'Baby Kale', saus:'Sauce Mentai' } }
+    };
     const pilihan = { chips: null, daging: null, sayur: null, saus: null };
     const jumlah = { chips: 1, daging: 1, sayur: 1, saus: 1 };
     const rupiah = n => 'Rp ' + n.toLocaleString('id-ID');
