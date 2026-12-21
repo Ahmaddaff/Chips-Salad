@@ -293,6 +293,15 @@
         document.getElementById('keranjangIndex').textContent = itemCount;
       }
     } catch (e) {}
+    document.querySelectorAll('.fav-landing').forEach(btn => btn.addEventListener('click', () => {
+      let daftar = [];
+      try { daftar = JSON.parse(localStorage.getItem('chips-salad-favorit') || '[]'); } catch (e) {}
+      const kunci = btn.dataset.favLanding;
+      const posisi = daftar.indexOf(kunci);
+      if (posisi >= 0) daftar.splice(posisi, 1); else daftar.push(kunci);
+      try { localStorage.setItem('chips-salad-favorit', JSON.stringify(daftar)); } catch (e) {}
+      perbaruiFavoritBeranda();
+    }));
     perbaruiBannerLanjut();
     document.querySelectorAll('img').forEach(img => img.addEventListener('error', () => { img.style.opacity = '0.2'; }));
     const keAtas = document.getElementById('keAtas');
