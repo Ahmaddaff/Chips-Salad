@@ -354,6 +354,14 @@
       const tombol = document.getElementById('filterFavorit');
       if (tombol) tombol.querySelector('[data-jum-fav]').textContent = daftar.length ? ' (' + daftar.length + ')' : '';
     }
+    function tandaiPaketAktif() {
+      document.querySelectorAll('.paket-btn').forEach(btn => {
+        const isi = PAKET[btn.dataset.paket]?.isi || {};
+        const cocok = Object.entries(isi).every(([k, n]) => pilihan[k] === n && jumlah[k] === 1);
+        btn.classList.toggle('aktif', cocok);
+        btn.setAttribute('aria-pressed', String(cocok));
+      });
+    }
     function pilihMenu(kategori, nama) {
       catatTerakhir(kategori, nama);
       renderTerakhir();
@@ -363,6 +371,7 @@
       updateTotal();
       updateTandaPilihan();
       renderRingkasan();
+      tandaiPaketAktif();
     }
     function gambarGagal(el) {
       el.style.opacity = '0.2';
@@ -428,6 +437,7 @@
       updateTotal();
       updateTandaPilihan();
       renderRingkasan();
+      tandaiPaketAktif();
     }
     function teksPesanan() {
       const items = Object.entries(pilihan).filter(([,nama]) => nama);
@@ -703,6 +713,7 @@
     renderRiwayat();
     renderTerakhir();
     renderFavorit();
+    tandaiPaketAktif();
 </script>
 </body>
 </html>
