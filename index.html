@@ -303,6 +303,17 @@
       try { localStorage.setItem('chips-salad-favorit', JSON.stringify(daftar)); } catch (e) {}
       perbaruiFavoritBeranda();
     }));
+    addEventListener('storage', event => {
+      if (event.key === 'chips-salad-favorit' || event.key === 'chips-salad-order') {
+        perbaruiBannerLanjut();
+        perbaruiFavoritBeranda();
+        try {
+          const simpan = JSON.parse(localStorage.getItem('chips-salad-order') || 'null');
+          const n = simpan && simpan.pilihan ? Object.keys(simpan.pilihan).filter(k => simpan.pilihan[k]).reduce((s, k) => s + (Number(simpan.jumlah?.[k]) || 0), 0) : 0;
+          document.getElementById('keranjangIndex').textContent = n;
+        } catch (e) {}
+      }
+    });
     perbaruiBannerLanjut();
     perbaruiFavoritBeranda();
     document.querySelectorAll('img').forEach(img => img.addEventListener('error', () => { img.style.opacity = '0.2'; }));
