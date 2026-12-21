@@ -775,7 +775,8 @@
         }
       }
     }
-    if (dariBeranda) history.replaceState(null, '', 'menu.html' + location.hash);
+    if (new URLSearchParams(location.search).get('favorit') === '1') document.getElementById('filterFavorit').click();
+    if (dariBeranda || new URLSearchParams(location.search).get('favorit') === '1') history.replaceState(null, '', 'menu.html' + location.hash);
     updateTotal();
     updateTandaPilihan();
     renderRingkasan();
