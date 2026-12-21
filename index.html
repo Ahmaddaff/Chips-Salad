@@ -33,6 +33,10 @@
     };
   </script>
   <style>
+    .fav-landing { position: absolute; top: 1rem; right: 1rem; z-index: 10; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 9999px; background: rgba(255,255,255,.92); color: #94a3b8; font-size: 1.1rem; line-height: 1; box-shadow: 0 2px 8px rgba(20,83,45,.15); transition: transform .15s, color .15s; }
+    .fav-landing:hover { transform: scale(1.1); color: #e11d48; }
+    .fav-landing.aktif { color: #e11d48; }
+    .fav-landing:focus-visible { outline: 3px solid #86efac; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
