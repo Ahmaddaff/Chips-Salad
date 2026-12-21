@@ -557,6 +557,7 @@
       updateTotal();
       renderRingkasan();
       simpanPesanan();
+      tandaiPaketAktif();
     });
     function renderRiwayat() {
       const box = document.getElementById('riwayatPesanan');
@@ -585,6 +586,7 @@
       updateTotal();
       updateTandaPilihan();
       renderRingkasan();
+      tandaiPaketAktif();
       notifikasi('Pesanan sebelumnya dipulihkan.');
       scrollTo({ top: 0, behavior: 'smooth' });
     }
