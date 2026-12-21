@@ -665,6 +665,11 @@
       cariMenu.focus();
     });
     document.getElementById('catatanPesanan').addEventListener('input', simpanPesanan);
+    document.getElementById('teleponPemesan').addEventListener('input', () => {
+      const el = document.getElementById('teleponPemesan');
+      el.setAttribute('aria-invalid', 'false');
+      el.classList.remove('ring-4', 'ring-rose-200');
+    });
     cariMenu.addEventListener('keydown', event => {
       if (event.key === 'Escape' && cariMenu.value) {
         cariMenu.value = '';
