@@ -292,6 +292,8 @@
     function resetPilihan() {
       for (const kategori in pilihan) { pilihan[kategori] = null; jumlah[kategori] = 1; }
       document.getElementById('catatanPesanan').value = '';
+      document.getElementById('namaPemesan').value = '';
+      document.getElementById('teleponPemesan').value = '';
       simpanPesanan();
       updateTotal();
       updateTandaPilihan();
