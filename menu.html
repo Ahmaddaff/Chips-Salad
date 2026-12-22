@@ -298,6 +298,13 @@
         }
       }
     }
+    function pilihSatuTiap() {
+      for (const kategori in harga) {
+        const pertama = Object.keys(harga[kategori])[0];
+        if (pertama) pilihMenu(kategori, pertama);
+      }
+      notifikasi('Satu produk tiap kategori dipilih.');
+    }
     function resetPilihan() {
       for (const kategori in pilihan) { pilihan[kategori] = null; jumlah[kategori] = 1; }
       document.getElementById('catatanPesanan').value = '';
