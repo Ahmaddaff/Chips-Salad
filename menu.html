@@ -271,7 +271,9 @@
       syncMobileTotal();
       const sisa = Math.max(0, 50000 - total);
       document.getElementById('ongkirBar').style.width = Math.min(100, total / 500) + '%';
-      document.getElementById('ongkirNote').textContent = sisa ? 'Tambah ' + rupiah(sisa) + ' untuk gratis ongkir' : 'Yeay, kamu dapat gratis ongkir!';
+      const ambilDiToko = (document.querySelector('input[name="kirim"]:checked') || {}).value === 'ambil';
+      document.getElementById('ongkirNote').textContent = ambilDiToko ? 'Ambil di toko — tanpa ongkir' : (sisa ? 'Tambah ' + rupiah(sisa) + ' untuk gratis ongkir' : 'Yeay, kamu dapat gratis ongkir!');
+      document.getElementById('ongkirBar').parentElement.classList.toggle('hidden', ambilDiToko);
       document.getElementById('keranjangMenu').textContent = Object.entries(pilihan).filter(([,n]) => n).reduce((s,[k]) => s + jumlah[k], 0);
     }
     function updateTandaPilihan() {
