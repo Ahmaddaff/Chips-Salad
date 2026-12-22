@@ -265,6 +265,21 @@
         kartu.forEach(el => grid.appendChild(el));
       });
     }
+    function renderTerakhir() {
+      const box = document.getElementById('terakhirDilihat');
+      if (!box) return;
+      const daftar = muatTerakhir();
+      box.innerHTML = '';
+      if (!daftar.length) { box.innerHTML = '<span class="text-xs text-slate-400">Belum ada produk yang dipilih.</span>'; return; }
+      daftar.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.terakhir = item.kategori + '|' + item.nama;
+        btn.className = 'rounded-full bg-brand-50 px-4 py-2 text-xs font-bold text-brand-800 transition hover:bg-brand-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200';
+        btn.textContent = item.nama;
+        box.appendChild(btn);
+      });
+    }
     function notifikasi(pesan) {
       const el = document.getElementById('notifikasi');
       el.textContent = pesan;
