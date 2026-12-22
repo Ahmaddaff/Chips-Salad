@@ -354,9 +354,11 @@
       const label = { chips:'Chips', daging:'Daging', sayur:'Sayur', saus:'Saus' };
       let pesan = 'Pesanan Anda:\n';
       const namaPemesan = document.getElementById('namaPemesan').value.trim();
-      if (namaPemesan) pesan = 'Nama: ' + namaPemesan + '\n' + pesan;
       const teleponPemesan = document.getElementById('teleponPemesan').value.trim();
-      if (teleponPemesan) pesan = 'No. WhatsApp: ' + teleponPemesan + '\n' + pesan;
+      let identitas = '';
+      if (namaPemesan) identitas += 'Nama: ' + namaPemesan + '\n';
+      if (teleponPemesan) identitas += 'No. WhatsApp: ' + teleponPemesan + '\n';
+      pesan = identitas + pesan;
       const metode = (document.querySelector('input[name="kirim"]:checked') || {}).value === 'ambil' ? 'Ambil di toko' : 'Diantar';
       pesan += 'Pengiriman: ' + metode + '\n';
       items.forEach(([kategori,nama]) => { pesan += `${label[kategori]}: ${nama} x${jumlah[kategori]} (${rupiah(harga[kategori][nama] * jumlah[kategori])})\n`; });
@@ -456,7 +458,7 @@
         btn.classList.toggle('text-brand-800', !aktif);
         btn.setAttribute('aria-selected', String(aktif));
       });
-      perbaruiHasilFilter();
+      terapkanFilter();
     }
     let hargaAktif = 'semua';
     function terapkanFilter() {
@@ -471,7 +473,7 @@
           (hargaAktif === 'mahal' && h > 15000);
         btn.classList.toggle('hidden', !(cocokKata && cocokHarga));
       });
-      terapkanFilter();
+      perbaruiHasilFilter();
     }
     function perbaruiHasilFilter() {
       const tampil = document.querySelectorAll('[data-kategori]:not(.hidden) .menu-btn:not(.hidden)').length;
@@ -523,6 +525,12 @@
     const keAtasMenu = document.getElementById('keAtasMenu');
     addEventListener('scroll', () => keAtasMenu.classList.toggle('hidden', scrollY < 400));
     keAtasMenu.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+    document.getElementById('terakhirDilihat').addEventListener('click', event => {
+      const btn = event.target.closest('[data-terakhir]');
+      if (!btn) return;
+      const [kategori, nama] = btn.dataset.terakhir.split('|');
+      if (harga[kategori] && harga[kategori][nama]) pilihMenu(kategori, nama);
+    });
     const mobileBar = document.createElement('div');
     mobileBar.className = 'fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-brand-100 bg-white/95 px-4 py-3 backdrop-blur lg:hidden';
     mobileBar.innerHTML = '<div><span class="block text-xs text-slate-500">Total pesanan</span><span id="mobileTotal" class="text-lg font-extrabold text-brand-700">Rp 0</span></div><button type="button" onclick="konfirmasiPesanan()" class="rounded-full bg-brand-600 px-6 py-3 text-sm font-extrabold text-white">Konfirmasi</button>';
@@ -546,6 +554,7 @@
     renderRingkasan();
     perbaruiHasilFilter();
     renderRiwayat();
+    renderTerakhir();
 </script>
 </body>
 </html>
