@@ -198,6 +198,17 @@
     const rupiah = n => 'Rp ' + n.toLocaleString('id-ID');
     const KUNCI = 'chips-salad-order';
     const KUNCI_RIWAYAT = 'chips-salad-riwayat';
+    const KUNCI_TERAKHIR = 'chips-salad-terakhir';
+    function muatTerakhir() {
+      try { return JSON.parse(localStorage.getItem(KUNCI_TERAKHIR) || '[]'); } catch (e) { return []; }
+    }
+    function catatTerakhir(kategori, nama) {
+      try {
+        const daftar = muatTerakhir().filter(item => !(item.kategori === kategori && item.nama === nama));
+        daftar.unshift({ kategori, nama });
+        localStorage.setItem(KUNCI_TERAKHIR, JSON.stringify(daftar.slice(0, 4)));
+      } catch (e) {}
+    }
     function muatRiwayat() {
       try { return JSON.parse(localStorage.getItem(KUNCI_RIWAYAT) || '[]'); } catch (e) { return []; }
     }
