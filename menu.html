@@ -421,7 +421,7 @@
           (hargaAktif === 'mahal' && h > 15000);
         btn.classList.toggle('hidden', !(cocokKata && cocokHarga));
       });
-      perbaruiHasilFilter();
+      terapkanFilter();
     }
     function perbaruiHasilFilter() {
       const tampil = document.querySelectorAll('[data-kategori]:not(.hidden) .menu-btn:not(.hidden)').length;
