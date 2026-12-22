@@ -220,6 +220,12 @@
         }
         const catatan = document.getElementById('catatanPesanan');
         if (catatan && typeof data.catatan === 'string') catatan.value = data.catatan.slice(0, 160);
+        if (data.pelanggan) {
+          document.getElementById('namaPemesan').value = (data.pelanggan.nama || '').slice(0, 60);
+          document.getElementById('teleponPemesan').value = (data.pelanggan.telepon || '').slice(0, 20);
+          const kirim = document.querySelector('input[name="kirim"][value="' + (data.pelanggan.kirim === 'ambil' ? 'ambil' : 'antar') + '"]');
+          if (kirim) kirim.checked = true;
+        }
       } catch (e) {}
     }
     const hargaProduk = btn => Number((btn.querySelector('p')?.textContent || '').replace(/[^\d]/g, '')) || 0;
