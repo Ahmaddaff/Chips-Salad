@@ -466,6 +466,11 @@
       });
       terapkanFilter();
     }));
+    addEventListener('keydown', event => {
+      if (event.key !== '/' || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+      event.preventDefault();
+      cariMenu.focus();
+    });
     document.getElementById('catatanPesanan').addEventListener('input', simpanPesanan);
     cariMenu.addEventListener('keydown', event => {
       if (event.key === 'Escape' && cariMenu.value) {
