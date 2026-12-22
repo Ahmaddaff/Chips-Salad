@@ -455,6 +455,10 @@
     document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => filterKategori(btn.dataset.filter)));
     const cariMenu = document.getElementById('cariMenu');
     cariMenu.addEventListener('input', terapkanFilter);
+    document.querySelectorAll('input[name="kirim"]').forEach(radio => radio.addEventListener('change', () => {
+      simpanPesanan();
+      updateTotal();
+    }));
     document.querySelectorAll('.harga-btn').forEach(btn => btn.addEventListener('click', () => {
       hargaAktif = btn.dataset.harga;
       document.querySelectorAll('.harga-btn').forEach(b => {
