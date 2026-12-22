@@ -435,14 +435,7 @@
     });
     document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => filterKategori(btn.dataset.filter)));
     const cariMenu = document.getElementById('cariMenu');
-    cariMenu.addEventListener('input', () => {
-      const kata = cariMenu.value.trim().toLowerCase();
-      document.querySelectorAll('.menu-btn').forEach(btn => {
-        const grup = btn.closest('section')?.querySelector('h2')?.textContent || '';
-        btn.classList.toggle('hidden', kata !== '' && !(btn.textContent + ' ' + grup).toLowerCase().includes(kata));
-      });
-      perbaruiHasilFilter();
-    });
+    cariMenu.addEventListener('input', terapkanFilter);
     document.getElementById('catatanPesanan').addEventListener('input', simpanPesanan);
     cariMenu.addEventListener('keydown', event => {
       if (event.key === 'Escape' && cariMenu.value) {
