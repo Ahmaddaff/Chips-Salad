@@ -467,6 +467,7 @@
       terapkanFilter();
     }));
     addEventListener('keydown', event => {
+      if (event.key.toLowerCase() === 'r' && !event.ctrlKey && !event.metaKey && /BODY|MAIN/.test(document.activeElement.tagName)) resetPilihan();
       if (event.key !== '/' || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
       event.preventDefault();
       cariMenu.focus();
