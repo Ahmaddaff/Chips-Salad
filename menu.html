@@ -436,6 +436,17 @@
     document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => filterKategori(btn.dataset.filter)));
     const cariMenu = document.getElementById('cariMenu');
     cariMenu.addEventListener('input', terapkanFilter);
+    document.querySelectorAll('.harga-btn').forEach(btn => btn.addEventListener('click', () => {
+      hargaAktif = btn.dataset.harga;
+      document.querySelectorAll('.harga-btn').forEach(b => {
+        const aktif = b === btn;
+        b.classList.toggle('bg-brand-100', aktif);
+        b.classList.toggle('bg-white', !aktif);
+        b.classList.toggle('shadow-sm', !aktif);
+        b.setAttribute('aria-pressed', String(aktif));
+      });
+      terapkanFilter();
+    }));
     document.getElementById('catatanPesanan').addEventListener('input', simpanPesanan);
     cariMenu.addEventListener('keydown', event => {
       if (event.key === 'Escape' && cariMenu.value) {
