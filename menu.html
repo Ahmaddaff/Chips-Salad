@@ -427,7 +427,8 @@
       const tampil = document.querySelectorAll('[data-kategori]:not(.hidden) .menu-btn:not(.hidden)').length;
       const urut = document.getElementById('urutMenu');
       const labelUrut = urut.value === 'default' ? '' : ' · ' + urut.selectedOptions[0].textContent;
-      document.getElementById('hasilFilter').textContent = tampil + ' produk ditampilkan' + labelUrut;
+      const labelHarga = hargaAktif === 'semua' ? '' : ' · ' + document.querySelector('.harga-btn[data-harga="' + hargaAktif + '"]').textContent.trim();
+      document.getElementById('hasilFilter').textContent = tampil + ' produk ditampilkan' + labelHarga + labelUrut;
     }
     document.getElementById('urutMenu').addEventListener('change', event => {
       urutkanProduk(event.target.value);
