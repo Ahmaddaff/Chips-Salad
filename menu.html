@@ -338,6 +338,15 @@
       try { await navigator.clipboard.writeText(teks); notifikasi('Teks pesanan disalin.'); }
       catch (e) { notifikasi('Gagal menyalin. Gunakan tombol Konfirmasi Pesanan.'); }
     }
+    async function bagikanPesanan() {
+      const teks = teksPesanan();
+      if (!teks) { notifikasi('Belum ada pilihan yang dipilih!'); return; }
+      if (navigator.share) {
+        try { await navigator.share({ title: 'Pesanan Chips Salad', text: teks }); return; } catch (e) {}
+      }
+      try { await navigator.clipboard.writeText(teks); notifikasi('Teks pesanan disalin untuk dibagikan.'); }
+      catch (e) { notifikasi('Bagikan lewat tombol Konfirmasi Pesanan.'); }
+    }
     function konfirmasiPesanan() {
       const teks = teksPesanan();
       if (!teks) { notifikasi('Belum ada pilihan yang dipilih!'); return; }
