@@ -200,7 +200,14 @@
     function simpanPesanan() {
       try {
         const catatan = document.getElementById('catatanPesanan');
-        localStorage.setItem(KUNCI, JSON.stringify({ pilihan, jumlah, catatan: catatan ? catatan.value : '' }));
+        localStorage.setItem(KUNCI, JSON.stringify({
+          pilihan, jumlah, catatan: catatan ? catatan.value : '',
+          pelanggan: {
+            nama: document.getElementById('namaPemesan').value.slice(0, 60),
+            telepon: document.getElementById('teleponPemesan').value.slice(0, 20),
+            kirim: (document.querySelector('input[name="kirim"]:checked') || {}).value || 'antar'
+          }
+        }));
       } catch (e) {}
     }
     function muatPesanan() {
