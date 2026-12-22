@@ -273,6 +273,8 @@
       notifikasi._timer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
     function pilihMenu(kategori, nama) {
+      catatTerakhir(kategori, nama);
+      renderTerakhir();
       pilihan[kategori] = nama;
       jumlah[kategori] = 1;
       simpanPesanan();
