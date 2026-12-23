@@ -375,6 +375,13 @@
       }
       notifikasi('Satu produk tiap kategori dipilih.');
     }
+    function acakKombinasi() {
+      for (const kategori in harga) {
+        const daftar = Object.keys(harga[kategori]);
+        pilihMenu(kategori, daftar[Math.floor(Math.random() * daftar.length)]);
+      }
+      notifikasi('Kombinasi acak siap! Total ' + document.getElementById('totalHarga').innerText);
+    }
     function resetPilihan() {
       for (const kategori in pilihan) { pilihan[kategori] = null; jumlah[kategori] = 1; }
       document.getElementById('catatanPesanan').value = '';
