@@ -34,6 +34,11 @@
   </script>
   <style>
     section[id] { scroll-margin-top: 6rem; }
+    .menu-btn { position: relative; }
+    .fav-btn { position: absolute; top: .9rem; right: .9rem; z-index: 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9999px; background: rgba(255,255,255,.92); color: #94a3b8; font-size: 1.05rem; line-height: 1; box-shadow: 0 2px 8px rgba(20,83,45,.15); transition: transform .15s, color .15s; }
+    .fav-btn:hover { transform: scale(1.1); color: #e11d48; }
+    .fav-btn.aktif { color: #e11d48; }
+    .fav-btn:focus-visible { outline: 3px solid #86efac; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
