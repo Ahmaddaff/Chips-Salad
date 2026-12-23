@@ -279,6 +279,16 @@
         kartu.forEach(el => grid.appendChild(el));
       });
     }
+    function sorotKata(btn, kata) {
+      const h3 = btn.querySelector('h3');
+      if (!h3) return;
+      const asli = h3.dataset.asli || h3.textContent;
+      h3.dataset.asli = asli;
+      if (!kata) { h3.textContent = asli; return; }
+      const indeks = asli.toLowerCase().indexOf(kata);
+      if (indeks < 0) { h3.textContent = asli; return; }
+      h3.innerHTML = asli.slice(0, indeks) + '<mark class="rounded bg-brand-100 px-0.5 text-brand-900">' + asli.slice(indeks, indeks + kata.length) + '</mark>' + asli.slice(indeks + kata.length);
+    }
     function renderTerakhir() {
       const box = document.getElementById('terakhirDilihat');
       if (!box) return;
