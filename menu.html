@@ -499,6 +499,7 @@
     let hargaAktif = 'semua';
     function terapkanFilter() {
       const kata = cariMenu.value.trim().toLowerCase();
+      const daftarFavorit = muatFavorit();
       document.querySelectorAll('.menu-btn').forEach(btn => {
         const grup = btn.closest('section')?.querySelector('h2')?.textContent || '';
         const cocokKata = kata === '' || (btn.textContent + ' ' + grup).toLowerCase().includes(kata);
@@ -507,7 +508,8 @@
           (hargaAktif === 'murah' && h < 8000) ||
           (hargaAktif === 'sedang' && h >= 8000 && h <= 15000) ||
           (hargaAktif === 'mahal' && h > 15000);
-        btn.classList.toggle('hidden', !(cocokKata && cocokHarga));
+        const cocokFav = !favoritAktif || daftarFavorit.includes(btn.querySelector('.fav-btn')?.dataset.fav);
+        btn.classList.toggle('hidden', !(cocokKata && cocokHarga && cocokFav));
       });
       perbaruiHasilFilter();
     }
