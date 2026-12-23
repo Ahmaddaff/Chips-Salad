@@ -650,10 +650,14 @@
     document.getElementById('acakKombinasiBtn').addEventListener('click', acakKombinasi);
     const mobileBar = document.createElement('div');
     mobileBar.className = 'fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-brand-100 bg-white/95 px-4 py-3 backdrop-blur lg:hidden';
-    mobileBar.innerHTML = '<div><span class="block text-xs text-slate-500">Total pesanan</span><span id="mobileTotal" class="text-lg font-extrabold text-brand-700">Rp 0</span></div><button type="button" onclick="konfirmasiPesanan()" class="rounded-full bg-brand-600 px-6 py-3 text-sm font-extrabold text-white">Konfirmasi</button>';
+    mobileBar.innerHTML = '<div><span id="mobileItem" class="block text-xs text-slate-500">Total pesanan</span><span id="mobileTotal" class="text-lg font-extrabold text-brand-700">Rp 0</span></div><button type="button" onclick="konfirmasiPesanan()" class="rounded-full bg-brand-600 px-6 py-3 text-sm font-extrabold text-white">Konfirmasi</button>';
     document.body.appendChild(mobileBar);
     const mobileTotal = document.getElementById('mobileTotal');
-    const syncMobileTotal = () => { mobileTotal.innerText = document.getElementById('totalHarga').innerText; };
+    const syncMobileTotal = () => {
+      mobileTotal.innerText = document.getElementById('totalHarga').innerText;
+      const n = document.getElementById('keranjangMenu').textContent;
+      document.getElementById('mobileItem').textContent = 'Total pesanan · ' + n + ' item';
+    };
     const originalPilih = window.pilihMenu;
     window.pilihMenu = function(kategori, nama) { originalPilih(kategori, nama); syncMobileTotal(); };
     muatPesanan();
