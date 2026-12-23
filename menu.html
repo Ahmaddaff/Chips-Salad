@@ -552,6 +552,8 @@
       const labelHarga = hargaAktif === 'semua' ? '' : ' · ' + document.querySelector('.harga-btn[data-harga="' + hargaAktif + '"]').textContent.trim();
       const labelFav = favoritAktif ? ' · ♥ Favorit' : '';
       document.getElementById('hasilFilter').textContent = tampil + ' produk ditampilkan' + labelHarga + labelFav + labelUrut;
+      const adaFilter = cariMenu.value.trim() || hargaAktif !== 'semua' || favoritAktif || document.getElementById('urutMenu').value !== 'default';
+      document.getElementById('resetFilter').classList.toggle('hidden', !adaFilter);
     }
     document.getElementById('urutMenu').addEventListener('change', event => {
       urutkanProduk(event.target.value);
