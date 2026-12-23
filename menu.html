@@ -292,6 +292,16 @@
         box.appendChild(btn);
       });
     }
+    function toggleFavorit(kategori, nama) {
+      const daftar = muatFavorit();
+      const kunci = kategori + '|' + nama;
+      const posisi = daftar.indexOf(kunci);
+      if (posisi >= 0) { daftar.splice(posisi, 1); notifikasi(nama + ' dihapus dari favorit'); }
+      else { daftar.push(kunci); notifikasi(nama + ' ditambahkan ke favorit'); }
+      simpanFavorit(daftar);
+      renderFavorit();
+      if (favoritAktif) terapkanFilter();
+    }
     function notifikasi(pesan) {
       const el = document.getElementById('notifikasi');
       el.textContent = pesan;
