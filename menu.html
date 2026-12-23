@@ -309,6 +309,19 @@
       clearTimeout(notifikasi._timer);
       notifikasi._timer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
+    function renderFavorit() {
+      const daftar = muatFavorit();
+      document.querySelectorAll('.fav-btn').forEach(btn => {
+        const aktif = daftar.includes(btn.dataset.fav);
+        const nama = btn.dataset.fav.split('|')[1];
+        btn.classList.toggle('aktif', aktif);
+        btn.textContent = aktif ? '♥' : '♡';
+        btn.setAttribute('aria-pressed', String(aktif));
+        btn.setAttribute('aria-label', (aktif ? 'Hapus ' : 'Tandai ') + nama + (aktif ? ' dari favorit' : ' sebagai favorit'));
+      });
+      const tombol = document.getElementById('filterFavorit');
+      if (tombol) tombol.querySelector('[data-jum-fav]').textContent = daftar.length ? ' (' + daftar.length + ')' : '';
+    }
     function pilihMenu(kategori, nama) {
       catatTerakhir(kategori, nama);
       renderTerakhir();
