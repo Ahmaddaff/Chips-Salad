@@ -610,6 +610,20 @@
       cariMenu.dispatchEvent(new Event('input'));
       cariMenu.focus();
     });
+    function resetFilter() {
+      cariMenu.value = '';
+      document.getElementById('urutMenu').value = 'default';
+      urutkanProduk('default');
+      favoritAktif = false;
+      const tombol = document.getElementById('filterFavorit');
+      tombol.setAttribute('aria-pressed', 'false');
+      tombol.classList.remove('bg-rose-100');
+      tombol.classList.add('bg-white');
+      document.querySelector('.harga-btn[data-harga="semua"]').click();
+      filterKategori('all');
+      notifikasi('Filter dikosongkan.');
+    }
+    document.getElementById('resetFilter').addEventListener('click', resetFilter);
     const keAtasMenu = document.getElementById('keAtasMenu');
     addEventListener('scroll', () => keAtasMenu.classList.toggle('hidden', scrollY < 400));
     keAtasMenu.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
