@@ -511,6 +511,7 @@
         btn.classList.toggle('bg-white', !aktif);
         btn.classList.toggle('text-brand-800', !aktif);
         btn.setAttribute('aria-selected', String(aktif));
+        btn.tabIndex = aktif ? 0 : -1;
       });
       terapkanFilter();
     }
