@@ -497,6 +497,15 @@
       terapkanFilter();
     }
     let hargaAktif = 'semua';
+    let favoritAktif = false;
+    document.getElementById('filterFavorit').addEventListener('click', () => {
+      favoritAktif = !favoritAktif;
+      const tombol = document.getElementById('filterFavorit');
+      tombol.setAttribute('aria-pressed', String(favoritAktif));
+      tombol.classList.toggle('bg-rose-100', favoritAktif);
+      tombol.classList.toggle('bg-white', !favoritAktif);
+      terapkanFilter();
+    });
     function terapkanFilter() {
       const kata = cariMenu.value.trim().toLowerCase();
       const daftarFavorit = muatFavorit();
