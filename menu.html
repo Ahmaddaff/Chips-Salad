@@ -535,6 +535,7 @@
           (hargaAktif === 'murah' && h < 8000) ||
           (hargaAktif === 'sedang' && h >= 8000 && h <= 15000) ||
           (hargaAktif === 'mahal' && h > 15000);
+        sorotKata(btn, kata);
         const cocokFav = !favoritAktif || daftarFavorit.includes(btn.querySelector('.fav-btn')?.dataset.fav);
         btn.classList.toggle('hidden', !(cocokKata && cocokHarga && cocokFav));
       });
