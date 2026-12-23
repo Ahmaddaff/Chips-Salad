@@ -656,7 +656,7 @@
     const mobileTotal = document.getElementById('mobileTotal');
     const syncMobileTotal = () => {
       mobileTotal.innerText = document.getElementById('totalHarga').innerText;
-      const n = document.getElementById('keranjangMenu').textContent;
+      const n = Object.entries(pilihan).filter(([, nama]) => nama).reduce((s, [k]) => s + jumlah[k], 0);
       document.getElementById('mobileItem').textContent = 'Total pesanan · ' + n + ' item';
     };
     const originalPilih = window.pilihMenu;

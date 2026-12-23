@@ -255,13 +255,15 @@
     function perbaruiBannerLanjut() {
       const banner = document.getElementById('lanjutPesanan');
       const ringkas = document.getElementById('ringkasLanjut');
-      const data = JSON.parse(localStorage.getItem('chips-salad-order') || 'null');
-      if (!data || !data.pilihan || !data.jumlah) { banner.classList.add('hidden'); return; }
-      const items = Object.entries(data.pilihan).filter(([, n]) => n);
-      const jumlahItem = items.reduce((s, [k]) => s + (Number(data.jumlah[k]) || 0), 0);
-      if (!items.length) { banner.classList.add('hidden'); return; }
-      ringkas.textContent = jumlahItem + ' item · ' + items.map(([, n]) => n).join(', ');
-      banner.classList.remove('hidden');
+      try {
+        const data = JSON.parse(localStorage.getItem('chips-salad-order') || 'null');
+        if (!data || !data.pilihan || !data.jumlah) { banner.classList.add('hidden'); return; }
+        const items = Object.entries(data.pilihan).filter(([, n]) => n);
+        const jumlahItem = items.reduce((s, [k]) => s + (Number(data.jumlah[k]) || 0), 0);
+        if (!items.length) { banner.classList.add('hidden'); return; }
+        ringkas.textContent = jumlahItem + ' item · ' + items.map(([, n]) => n).join(', ');
+        banner.classList.remove('hidden');
+      } catch (e) { banner.classList.add('hidden'); }
     }
     try {
       const simpan = JSON.parse(localStorage.getItem('chips-salad-order') || 'null');
