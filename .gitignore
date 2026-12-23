@@ -1,0 +1,15 @@
+# Sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Log & sementara
+*.log
+*.tmp
+node_modules/
