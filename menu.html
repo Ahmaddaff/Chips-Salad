@@ -554,6 +554,21 @@
       perbaruiHasilFilter();
     });
     document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => filterKategori(btn.dataset.filter)));
+    const daftarTab = Array.from(document.querySelectorAll('.filter-btn'));
+    daftarTab.forEach((tab, i) => {
+      tab.tabIndex = i === 0 ? 0 : -1;
+      tab.addEventListener('keydown', event => {
+        let berikut = null;
+        if (event.key === 'ArrowRight') berikut = (i + 1) % daftarTab.length;
+        else if (event.key === 'ArrowLeft') berikut = (i - 1 + daftarTab.length) % daftarTab.length;
+        else if (event.key === 'Home') berikut = 0;
+        else if (event.key === 'End') berikut = daftarTab.length - 1;
+        if (berikut === null) return;
+        event.preventDefault();
+        daftarTab[berikut].focus();
+        daftarTab[berikut].click();
+      });
+    });
     const cariMenu = document.getElementById('cariMenu');
     cariMenu.addEventListener('input', terapkanFilter);
     document.querySelectorAll('input[name="kirim"]').forEach(radio => radio.addEventListener('change', () => {
