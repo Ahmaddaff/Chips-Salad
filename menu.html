@@ -567,6 +567,7 @@
       const kategori = tombol.dataset.kategori;
       jumlah[kategori] = Math.max(1, Math.min(20, jumlah[kategori] + (tombol.dataset.qty === 'tambah' ? 1 : -1)));
       updateTotal();
+      updateTandaPilihan();
       renderRingkasan();
       simpanPesanan();
       tandaiPaketAktif();
