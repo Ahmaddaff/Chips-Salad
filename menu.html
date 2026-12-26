@@ -591,6 +591,15 @@
       notifikasi('Pesanan sebelumnya dipulihkan.');
       scrollTo({ top: 0, behavior: 'smooth' });
     }
+    function pesanTerakhir() {
+      if (!muatRiwayat().length) { notifikasi('Belum ada riwayat pesanan.'); return; }
+      pesanUlang(0);
+    }
+    function perbaruiTombolTerakhir() {
+      const tombol = document.getElementById('pesanTerakhirBtn');
+      if (tombol) tombol.classList.toggle('hidden', !muatRiwayat().length);
+    }
+    document.getElementById('pesanTerakhirBtn').addEventListener('click', pesanTerakhir);
     document.getElementById('riwayatPesanan').addEventListener('click', event => {
       const tombol = event.target.closest('[data-riwayat]');
       if (tombol) pesanUlang(Number(tombol.dataset.riwayat));
