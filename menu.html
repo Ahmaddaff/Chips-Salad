@@ -637,6 +637,15 @@
     }
     let hargaAktif = 'semua';
     let favoritAktif = false;
+    let hematAktif = false;
+    document.getElementById('filterHemat').addEventListener('click', () => {
+      hematAktif = !hematAktif;
+      const tombol = document.getElementById('filterHemat');
+      tombol.setAttribute('aria-pressed', String(hematAktif));
+      tombol.classList.toggle('bg-amber-100', hematAktif);
+      tombol.classList.toggle('bg-white', !hematAktif);
+      terapkanFilter();
+    });
     document.getElementById('filterFavorit').addEventListener('click', () => {
       favoritAktif = !favoritAktif;
       const tombol = document.getElementById('filterFavorit');
