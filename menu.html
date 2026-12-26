@@ -759,6 +759,11 @@
       tombol.setAttribute('aria-pressed', 'false');
       tombol.classList.remove('bg-rose-100');
       tombol.classList.add('bg-white');
+      hematAktif = false;
+      const tombolHemat = document.getElementById('filterHemat');
+      tombolHemat.setAttribute('aria-pressed', 'false');
+      tombolHemat.classList.remove('bg-amber-100');
+      tombolHemat.classList.add('bg-white');
       document.querySelector('.harga-btn[data-harga="semua"]').click();
       filterKategori('all');
       notifikasi('Filter dikosongkan.');
