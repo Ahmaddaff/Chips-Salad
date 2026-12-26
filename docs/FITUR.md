@@ -8,6 +8,8 @@ Daftar fitur yang tersedia di `menu.html` dan `index.html`.
 - **Filter kategori** — tab kategori dengan navigasi panah, Home/End, dan roving tabindex.
 - **Filter rentang harga** — menyatu dengan pencarian dan kategori.
 - **Filter favorit** — tombol hati di tiap kartu produk, tersimpan di `localStorage`.
+- **Filter hemat** — tombol cepat untuk produk di bawah Rp 10.000.
+- **Tautan kategori** — `menu.html?kategori=chips` langsung membuka tab kategori terkait.
 - **Urutan produk** — urutan toko, harga termurah/termahal, atau nama A–Z.
 - **Acak kombinasi** — susun kombinasi pesanan secara acak.
 - **Isi satu tiap kategori** — isi cepat satu produk per kategori.
@@ -26,6 +28,7 @@ Daftar fitur yang tersedia di `menu.html` dan `index.html`.
 - **Konfirmasi WhatsApp** — susun pesan terformat dan buka WhatsApp.
 - **Salin / Bagikan** — salin teks pesanan atau bagikan via Web Share dengan fallback salin.
 - **Riwayat pesanan** — 5 pesanan terakhir dengan tombol pesan ulang.
+- **Pesan lagi yang terakhir** — tombol pintas di ringkasan untuk mengulang pesanan terakhir.
 
 ## Pintasan Keyboard
 
@@ -33,6 +36,8 @@ Daftar fitur yang tersedia di `menu.html` dan `index.html`.
 |---|---|
 | `/` | Fokus kolom pencarian |
 | `c` | Toggle filter favorit |
+| `h` | Toggle filter hemat < Rp 10.000 |
+| `t` | Pesan lagi pesanan terakhir |
 | `r` | Reset pilihan & filter |
 | `?` | Buka panel panduan pintasan |
 | `Escape` | Hapus pencarian / tutup panel |

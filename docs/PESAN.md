@@ -15,4 +15,5 @@ Panduan singkat untuk pelanggan Chips Salad.
 - Pesanan tersimpan otomatis di browser, jadi aman kalau halaman ter-refresh.
 - Tekan `/` untuk langsung mencari produk, `r` untuk mengulang dari awal.
 - Tandai produk favorit dengan ikon hati agar mudah ditemukan lewat filter ♥ Favorit.
+- Tekan `h` untuk melihat produk hemat di bawah Rp 10.000, `t` untuk mengulang pesanan terakhir.
 - Riwayat 5 pesanan terakhir bisa dipesan ulang dengan satu klik.
