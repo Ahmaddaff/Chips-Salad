@@ -322,8 +322,9 @@
       perbaruiFavoritBeranda();
     }));
     addEventListener('storage', event => {
-      if (event.key === 'chips-salad-favorit' || event.key === 'chips-salad-order') {
+      if (event.key === 'chips-salad-favorit' || event.key === 'chips-salad-order' || event.key === 'chips-salad-riwayat') {
         perbaruiBannerLanjut();
+        perbaruiPesananTerakhir();
         perbaruiFavoritBeranda();
         try {
           const simpan = JSON.parse(localStorage.getItem('chips-salad-order') || 'null');
