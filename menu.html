@@ -565,7 +565,10 @@
       const tombol = event.target.closest('[data-qty]');
       if (!tombol) return;
       const kategori = tombol.dataset.kategori;
+      const sebelumnya = jumlah[kategori];
       jumlah[kategori] = Math.max(1, Math.min(20, jumlah[kategori] + (tombol.dataset.qty === 'tambah' ? 1 : -1)));
+      if (sebelumnya === 20 && jumlah[kategori] === 20) notifikasi('Maksimal 20 item per kategori.');
+      if (sebelumnya === 1 && jumlah[kategori] === 1) notifikasi('Minimal 1 item. Pakai tombol × untuk menghapus.');
       updateTotal();
       updateTandaPilihan();
       renderRingkasan();
