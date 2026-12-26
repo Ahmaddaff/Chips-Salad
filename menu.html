@@ -432,6 +432,11 @@
         if (btn) {
           btn.classList.add('ring-4','ring-brand-600','shadow-xl');
           btn.setAttribute('aria-pressed','true');
+          const sub = btn.querySelector('p');
+          if (sub && harga[kategori] && harga[kategori][nama]) {
+            if (!sub.dataset.asli) sub.dataset.asli = sub.textContent;
+            sub.textContent = sub.dataset.asli + ' · ' + jumlah[kategori] + 'x = ' + rupiah(harga[kategori][nama] * jumlah[kategori]);
+          }
         }
       }
     }
