@@ -724,6 +724,7 @@
     addEventListener('keydown', event => {
       if (event.key.toLowerCase() === 'r' && !event.ctrlKey && !event.metaKey && /BODY|MAIN/.test(document.activeElement.tagName)) resetPilihan();
       if (event.key.toLowerCase() === 'c' && !event.ctrlKey && !event.metaKey && /BODY|MAIN/.test(document.activeElement.tagName)) document.getElementById('filterFavorit').click();
+      if (event.key.toLowerCase() === 'h' && !event.ctrlKey && !event.metaKey && /BODY|MAIN/.test(document.activeElement.tagName)) document.getElementById('filterHemat').click();
       if (event.key === '?' && !event.ctrlKey && !event.metaKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
         const panduan = document.getElementById('panduanPintasan');
         panduan.open = true;
