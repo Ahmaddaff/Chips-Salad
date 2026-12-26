@@ -834,6 +834,7 @@
     tandaiPaketAktif();
     renderPaketHarga();
     perbaruiTombolTerakhir();
+    if (adaKategori) document.getElementById('tab-' + kategoriDiminta).scrollIntoView({ block: 'nearest' });
     addEventListener('storage', event => {
       if (event.key === 'chips-salad-favorit') { renderFavorit(); if (favoritAktif) terapkanFilter(); }
       if (event.key === 'chips-salad-order') { muatPesanan(); updateTotal(); updateTandaPilihan(); renderRingkasan(); tandaiPaketAktif(); }
