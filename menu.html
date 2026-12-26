@@ -531,6 +531,8 @@
       if (!validasiTelepon()) { document.getElementById('teleponPemesan').focus(); return; }
       const nomor = '6285643445640';
       simpanRiwayat();
+      renderRiwayat();
+      perbaruiTombolTerakhir();
       const pesan = encodeURIComponent(teks + '\n\nSaya ingin memesan via Chips Salad.');
       window.open(`https://wa.me/${nomor}?text=${pesan}`, '_blank', 'noopener');
     }
