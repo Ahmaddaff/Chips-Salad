@@ -819,8 +819,11 @@
         }
       }
     }
+    const kategoriDiminta = new URLSearchParams(location.search).get('kategori');
+    const adaKategori = kategoriDiminta && document.getElementById('tab-' + kategoriDiminta);
+    if (adaKategori) filterKategori(kategoriDiminta);
     if (new URLSearchParams(location.search).get('favorit') === '1') document.getElementById('filterFavorit').click();
-    if (dariBeranda || new URLSearchParams(location.search).get('favorit') === '1') history.replaceState(null, '', 'menu.html' + location.hash);
+    if (dariBeranda || adaKategori || new URLSearchParams(location.search).get('favorit') === '1') history.replaceState(null, '', 'menu.html' + (adaKategori ? '#' + kategoriDiminta : location.hash));
     updateTotal();
     updateTandaPilihan();
     renderRingkasan();
