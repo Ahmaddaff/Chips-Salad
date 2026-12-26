@@ -424,6 +424,8 @@
       document.querySelectorAll('.menu-btn').forEach(btn => {
         btn.classList.remove('ring-4','ring-brand-600','shadow-xl');
         btn.setAttribute('aria-pressed','false');
+        const sub = btn.querySelector('p');
+        if (sub && sub.dataset.asli) sub.textContent = sub.dataset.asli;
       });
       for (const kategori in pilihan) {
         const nama = pilihan[kategori];
