@@ -488,7 +488,7 @@
       if (teleponPemesan) identitas += 'No. WhatsApp: ' + teleponPemesan + '\n';
       pesan = identitas + pesan;
       const metode = (document.querySelector('input[name="kirim"]:checked') || {}).value === 'ambil' ? 'Ambil di toko' : 'Diantar';
-      pesan += 'Pengiriman: ' + metode + '\n';
+      pesan += 'Pengiriman: ' + metode + (metode === 'Ambil di toko' ? ' (tanpa ongkir)' : '') + '\n';
       items.forEach(([kategori,nama]) => { pesan += `${label[kategori]}: ${nama} x${jumlah[kategori]} (${rupiah(harga[kategori][nama] * jumlah[kategori])})\n`; });
       const catatan = document.getElementById('catatanPesanan').value.trim();
       if (catatan) pesan += '\nCatatan: ' + catatan;
