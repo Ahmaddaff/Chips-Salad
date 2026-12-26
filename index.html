@@ -274,6 +274,18 @@
       const lencana = document.getElementById('favoritIndex');
       if (lencana) lencana.textContent = Array.isArray(daftar) ? daftar.length : 0;
     }
+    function perbaruiPesananTerakhir() {
+      const strip = document.getElementById('pesananTerakhirIndex');
+      if (!strip) return;
+      try {
+        const daftar = JSON.parse(localStorage.getItem('chips-salad-riwayat') || '[]');
+        const terakhir = Array.isArray(daftar) ? daftar[0] : null;
+        if (!terakhir || !terakhir.total) { strip.classList.add('hidden'); return; }
+        document.getElementById('pesananTerakhirTotal').textContent = terakhir.total;
+        document.getElementById('pesananTerakhirWaktu').textContent = terakhir.waktu || '';
+        strip.classList.remove('hidden');
+      } catch (e) { strip.classList.add('hidden'); }
+    }
     function perbaruiBannerLanjut() {
       const banner = document.getElementById('lanjutPesanan');
       const ringkas = document.getElementById('ringkasLanjut');
