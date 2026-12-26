@@ -798,6 +798,7 @@
     renderFavorit();
     tandaiPaketAktif();
     renderPaketHarga();
+    perbaruiTombolTerakhir();
     addEventListener('storage', event => {
       if (event.key === 'chips-salad-favorit') { renderFavorit(); if (favoritAktif) terapkanFilter(); }
       if (event.key === 'chips-salad-order') { muatPesanan(); updateTotal(); updateTandaPilihan(); renderRingkasan(); tandaiPaketAktif(); }
